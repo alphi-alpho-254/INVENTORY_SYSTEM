@@ -1,0 +1,170 @@
+/* ------------------------------
+   GLOBAL / RESET
+   ------------------------------ */
+:root{
+  --accent:#2563eb;
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --muted:#64748b;
+  --glass-blur:8px;
+  --font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, "Helvetica Neue", Arial;
+  --fs:14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:var(--font-family);
+  font-size:var(--fs);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* Cursor */
+#custom-cursor{
+  position:fixed;
+  width:12px;height:12px;border-radius:50%;
+  pointer-events:none; transform:translate(-50%,-50%); z-index:99999;
+  mix-blend-mode: difference;
+  transition:transform 0.12s ease, width 0.12s ease, height 0.12s ease, background 0.12s ease;
+}
+
+/* Sidebar */
+.sidebar{
+  position:fixed;left:0;top:0;height:100vh;width:220px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));
+  padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+  border-right:1px solid rgba(0,0,0,0.06);
+  backdrop-filter: blur(var(--glass-blur));
+  transition:width .25s ease;
+}
+.sidebar .logo{font-weight:700;font-size:18px;display:flex;gap:8px;align-items:center}
+.sidebar nav{margin-top:18px;display:flex;flex-direction:column;gap:6px}
+.nav-btn{
+  background:transparent;border:0;color:var(--muted);text-align:left;padding:10px;border-radius:8px;
+  display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;transition:all .18s;
+}
+.nav-btn:hover{transform:translateX(6px);color:var(--accent)}
+.nav-btn.active{background:linear-gradient(90deg,#ffffff10,#ffffff05);color:var(--accent)}
+.sidebar-footer{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.sidebar-footer .accent-row{display:flex;gap:6px;margin-top:6px}
+.sidebar-footer button{background:#0f172a;color:#fff;border-radius:6px;padding:6px 8px;border:0}
+
+/* Main + topbar */
+.main{margin-left:240px;padding:22px;transition:margin-left .25s}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top-left{display:flex;align-items:center;gap:14px}
+#hamburger{display:none}
+.topbar h1{font-size:20px;margin:0}
+.top-right{display:flex;align-items:center;gap:10px}
+.profile{width:40px;height:40px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;color:#111}
+
+/* Cards */
+.cards{display:flex;gap:16px;margin-bottom:18px}
+.card{flex:1;background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(2,6,23,0.04)}
+.card h4{margin:0;color:var(--muted);font-weight:600}
+.card p{font-size:28px;margin-top:8px;font-weight:800;color:var(--accent)}
+
+/* Panels & grid */
+.panel{background:var(--card);padding:16px;border-radius:12px;margin-bottom:12px;box-shadow:0 8px 24px rgba(2,6,23,0.04)}
+.grid-2{display:grid;grid-template-columns:1fr 380px;gap:16px}
+.activity-list{list-style:none;padding-left:0;max-height:240px;overflow:auto}
+.activity-list li{padding:8px;border-bottom:1px dashed #eee;font-size:13px;color:var(--muted)}
+
+/* inventory table */
+.table-wrap{overflow:auto}
+.inventory-table{width:100%;border-collapse:collapse;min-width:800px}
+.inventory-table th, .inventory-table td{padding:10px;border-bottom:1px solid #eef2f6;text-align:left}
+.inventory-table th{background:linear-gradient(90deg,var(--accent) 0%, #0047b3 100%);color:#fff;position:sticky;top:0}
+.actions-col{width:160px}
+
+/* Buttons & inputs */
+button{cursor:pointer}
+.primary{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:8px}
+.btn-file{display:inline-block;padding:8px 12px;border-radius:8px;background:#eee;cursor:pointer}
+input[type="text"], input[type="number"], select, input[type="color"]{
+  padding:8px;border-radius:8px;border:1px solid #e6eef7;outline:none;
+}
+#globalSearch{padding:10px;border-radius:10px;border:1px solid #e6eef7;width:260px}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.35);z-index:50}
+.modal-card{width:640px;max-width:95%;background:var(--card);padding:18px;border-radius:12px}
+.form-row{display:flex;gap:8px;margin-bottom:10px}
+.form-row input{flex:1}
+
+/* settings */
+.settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.settings-actions{grid-column:span 2;display:flex;gap:10px}
+
+/* responsive */
+@media (max-width:920px){
+  .grid-2{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .main{margin-left:0}
+  #hamburger{display:block}
+}
+
+/* ------------------------------
+  THEMES (5) — use classes on <body>
+  ------------------------------ */
+
+/* 1 — GLASS (default) */
+body.theme-glass{
+  --accent:#2563eb;
+  --bg: linear-gradient(180deg,#f0f4ff,#f7fbff);
+  --card: rgba(255,255,255,0.86);
+  --muted:#475569;
+  background: radial-gradient(circle at 10% 10%, #ffffff, #f1f5f9);
+}
+
+/* 2 — CYBER */
+body.theme-cyber{
+  --accent:#8b5cf6;
+  --bg:#020617;
+  --card: linear-gradient(180deg, rgba(3,7,18,0.6), rgba(2,6,23,0.6));
+  --muted:#9aa7d1;
+  color:#cfe3ff;
+}
+body.theme-cyber .sidebar{background:linear-gradient(180deg, rgba(12,12,30,0.9), rgba(4,6,16,0.9))}
+body.theme-cyber .inventory-table th{background:linear-gradient(90deg,#7c3aed,#0ea5e9)}
+
+/* 3 — MINIMAL */
+body.theme-minimal{
+  --accent:#0ea5a3;
+  --bg:#fafafa;
+  --card:#fff;
+  --muted:#6b7280;
+  --glass-blur:0px;
+}
+
+/* 4 — PROFESSIONAL DASHBOARD */
+body.theme-pro{
+  --accent:#dd6b20;
+  --bg: linear-gradient(180deg,#f7f8fa,#eef2ff);
+  --card:#fff;
+  --muted:#374151;
+}
+
+/* 5 — GAMING */
+body.theme-gaming{
+  --accent:#ff2d95;
+  --bg: linear-gradient(180deg,#0f1022,#0b0b14);
+  --card: linear-gradient(180deg,#0b0b14,#121027);
+  --muted:#9aa0b4;
+  color:#e9eef8;
+}
+body.theme-gaming .inventory-table th{background:#111023}
+
+/* utility helpers */
+.low{color:#dc2626;font-weight:700}
+.good{color:#16a34a;font-weight:700}
+.small{font-size:12px;color:var(--muted)}
+.hidden{display:none}
+
+/* subtle transitions */
+*{transition:all .14s cubic-bezier(.2,.9,.2,1)}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inventory — Next Level (All Themes)</title>
+
+  <!-- Icons + Chart.js -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css.css" />
+</head>
+<body>
+  <!-- Custom cursor -->
+  <div id="custom-cursor"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">📦 <span>Inventory</span></div>
+    <nav>
+      <button class="nav-btn active" data-view="dashboard"><i class="fa fa-tachometer-alt"></i> Dashboard</button>
+      <button class="nav-btn" data-view="inventory"><i class="fa fa-boxes-stacked"></i> Inventory</button>
+      <button class="nav-btn" data-view="reports"><i class="fa fa-chart-bar"></i> Reports</button>
+      <button class="nav-btn" data-view="settings"><i class="fa fa-cog"></i> Settings</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <small>Logged in as <strong>Student</strong></small>
+      <div class="accent-row">
+        <button id="btnThemePrev" title="Prev Theme"><i class="fa fa-angle-left"></i></button>
+        <button id="btnThemeNext" title="Next Theme"><i class="fa fa-angle-right"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- topbar -->
+    <header class="topbar">
+      <div class="top-left">
+        <button id="hamburger"><i class="fa fa-bars"></i></button>
+        <h1 id="pageTitle">Inventory Dashboard</h1>
+      </div>
+
+      <div class="top-right">
+        <input id="globalSearch" placeholder="Search (Ctrl+F)" />
+        <button id="btnAddFloat" title="Add (Ctrl+N)"><i class="fa fa-plus"></i></button>
+        <div class="profile" title="Profile"><i class="fa fa-user"></i></div>
+      </div>
+    </header>
+
+    <!-- CONTENT AREAS -->
+    <section id="view-dashboard" class="view active">
+      <div class="cards">
+        <div class="card">
+          <h4>Total SKUs</h4>
+          <p id="statTotal">0</p>
+        </div>
+        <div class="card">
+          <h4>Total Quantity</h4>
+          <p id="statQty">0</p>
+        </div>
+        <div class="card">
+          <h4>Low Stock (&le;5)</h4>
+          <p id="statLow">0</p>
+        </div>
+        <div class="card">
+          <h4>Healthy SKUs</h4>
+          <p id="statHealthy">0</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Stock Overview</h3>
+          <canvas id="chartStock"></canvas>
+        </div>
+
+        <div class="panel">
+          <h3>Recent Activity</h3>
+          <ul id="activityList" class="activity-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-inventory" class="view">
+      <div class="panel actions">
+        <div>
+          <button class="primary" id="openAddModal">Add Item</button>
+          <button id="btnExport">Export CSV</button>
+          <label class="btn-file">
+            Import CSV <input type="file" id="importCsv" accept=".csv,text/csv" />
+          </label>
+        </div>
+        <div>
+          <select id="filterStock">
+            <option value="all">All</option>
+            <option value="low">Low (&le;5)</option>
+            <option value="healthy">Healthy</option>
+          </select>
+          <select id="sortBy">
+            <option value="name">Sort: Name</option>
+            <option value="qty_desc">Sort: Qty ↓</option>
+            <option value="qty_asc">Sort: Qty ↑</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Inventory List</h3>
+        <div class="table-wrap">
+          <table id="inventoryTable" class="inventory-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Qty</th>
+                <th>Min</th>
+                <th>Max</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-reports" class="view">
+      <div class="panel">
+        <h3>Reports</h3>
+        <p>Export charts and trend data or view printable reports (demo).</p>
+        <button id="btnExportChart">Download Chart (PNG)</button>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="panel">
+        <h3>Settings</h3>
+        <div class="settings-grid">
+          <label>Theme
+            <select id="themeSelect">
+              <option value="glass">1 — Modern Glass</option>
+              <option value="cyber">2 — Cyberpunk</option>
+              <option value="minimal">3 — Minimal Elegant</option>
+              <option value="pro">4 — Dashboard Pro</option>
+              <option value="gaming">5 — Gaming</option>
+            </select>
+          </label>
+
+          <label>Accent Color
+            <input type="color" id="accentColor" />
+          </label>
+
+          <label>Font
+            <select id="fontSelect">
+              <option value="Poppins,Inter,system-ui">Poppins (default)</option>
+              <option value="Arial,Helvetica,sans-serif">Arial</option>
+              <option value="Georgia,serif">Georgia</option>
+              <option value="Courier New,monospace">Monospace</option>
+            </select>
+          </label>
+
+          <label>Font Size
+            <input type="range" id="fontSize" min="12" max="20" value="14" />
+          </label>
+
+          <label>Custom Background (image URL)
+            <input type="text" id="bgImage" placeholder="paste image url..." />
+          </label>
+
+          <div class="settings-actions">
+            <button id="btnSaveSettings" class="primary">Save Settings</button>
+            <button id="btnResetSettings">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: Add / Edit -->
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <h2 id="modalTitle">Add Item</h2>
+      <div class="form-row">
+        <input id="fName" placeholder="Item name" />
+        <input id="fCategory" placeholder="Category (e.g., Raw material)" />
+      </div>
+      <div class="form-row">
+        <input id="fQty" type="number" placeholder="Quantity" />
+        <input id="fMin" type="number" placeholder="Min level (default 5)" />
+        <input id="fMax" type="number" placeholder="Max level (optional)" />
+      </div>
+      <div class="modal-actions">
+        <button id="saveItem" class="primary">Save</button>
+        <button id="cancelModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
